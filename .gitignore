@@ -1,0 +1,24 @@
+node_modules/
+.env
+.env.*
+!.env_example
+!.env.example
+dist/
+.DS_Store
+
+# Local database files
+data/
+*.sqlite
+*.db
+
+# Legacy Java build artifacts
+target/
+*.class
+*.jar
+.blueprintai/
+
+# IDE settings
+.idea/workspace.xml
+*.iml
+*.iws
+*.ipr

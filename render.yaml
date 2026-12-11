@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: blueprintai-api
+    runtime: node
+    rootDir: .
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: blueprintai-db
+          property: connectionString
+
+databases:
+  - name: blueprintai-db
+    databaseName: blueprintai
+    user: blueprintai
+    plan: basic-256mb

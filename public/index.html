@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#001219">
+    <meta name="description" content="BlueprintAI is a visual website builder for shaping structure, design, and code.">
+    <title>BlueprintAI — Visual Website Builder</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script defer src="/js/storage.js"></script>
+    <script defer src="/js/ui-icons.js"></script>
+    <script defer src="/js/icon-pack.js"></script>
+    <script defer src="/js/assets.js"></script>
+    <script defer src="/js/inspector.js"></script>
+    <script defer src="/js/bridge.js"></script>
+    <script defer src="/js/app.js"></script>
+    <script defer src="/js/router.js"></script>
+  </head>
+  <body data-screen="1">
+    <header id="global-header" class="workspace-header" aria-label="Workspace navigation" hidden>
+      <button class="icon-button brand-button" type="button" data-action="home" aria-label="Home" title="Home">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg>
+      </button>
+      <span id="project-title" class="project-title">Untitled project</span>
+
+      <nav class="toolbar-group viewport-controls" aria-label="Preview viewport">
+        <button class="icon-button" type="button" data-action="viewport" data-width="100%" aria-label="Desktop viewport" title="Desktop"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button class="icon-button" type="button" data-action="viewport" data-width="768px" aria-label="Tablet viewport" title="Tablet"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/></svg></button>
+        <button class="icon-button" type="button" data-action="viewport" data-width="390px" aria-label="Phone viewport" title="Phone"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></button>
+      </nav>
+
+      <nav class="toolbar-group view-controls" aria-label="Workspace view">
+        <button class="icon-button" type="button" data-action="screen" data-screen="2" aria-label="Live preview" title="Live preview"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <button class="icon-button" type="button" data-action="screen" data-screen="3" aria-label="Code editor" title="Code editor"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg></button>
+        <button class="icon-button" type="button" data-action="screen" data-screen="4" aria-label="Split view" title="Split view"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg></button>
+      </nav>
+
+      <div class="toolbar-group workspace-actions">
+        <button id="blueprint-toggle" class="icon-button" type="button" data-action="blueprint" aria-label="Toggle blueprint overlay" aria-pressed="false" title="Blueprint overlay"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+        <button id="asset-toggle" class="icon-button" type="button" data-action="assets" aria-label="Toggle asset library" aria-pressed="true" title="Asset library"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></button>
+        <button class="icon-button" type="button" data-action="export" aria-label="Export clean project bundle" title="Export"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg></button>
+      </div>
+    </header>
+
+    <div id="app-status" class="app-status" role="status" aria-live="polite" hidden>
+      <span id="app-status-message" class="app-status-message"></span>
+      <button id="generation-stop" class="stop-generation" type="button" hidden>Stop</button>
+    </div>
+
+    <main id="landing-screen" class="landing-screen">
+      <section class="launcher-content" aria-labelledby="launcher-title">
+        <img class="brand-mark" src="/assets/blueprint-mark.svg" alt="" width="48" height="48">
+        <p class="eyebrow">BlueprintAI · Visual website builder</p>
+        <h1 id="launcher-title">Build a site from a starting point.</h1>
+        <p class="launcher-description">Describe what you’re making, then shape its structure, design, and code in one workspace.</p>
+
+        <section class="starter-section" aria-label="Starter templates">
+          <div id="template-list" class="template-chips">
+            <button class="template-chip" type="button" data-template-name="Coding Portfolio">Coding Portfolio</button>
+            <button class="template-chip" type="button" data-template-name="SaaS Landing Page">SaaS Landing Page</button>
+            <button class="template-chip" type="button" data-template-name="Small Business Website">Small Business Website</button>
+          </div>
+        </section>
+
+        <section id="recent-projects-section" class="recent-projects" aria-labelledby="recent-projects-title" hidden>
+          <div class="recent-projects-heading">
+            <h2 id="recent-projects-title">Recent Projects</h2>
+          </div>
+          <div id="recent-project-list" class="recent-project-grid"></div>
+        </section>
+
+        <form id="prompt-form" class="prompt-composer">
+          <label class="visually-hidden" for="prompt-input">Describe your website idea</label>
+          <input id="prompt-input" name="prompt" type="text" maxlength="1200" autocomplete="off" placeholder="Start your career in one message..." required>
+          <button class="submit-button" type="submit" aria-label="Start building" title="Start building"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+        </form>
+      </section>
+    </main>
+
+    <div id="workspace" class="workspace" hidden>
+      <section id="live-workspace-grid" class="workspace-grid" data-screen="2" aria-label="Live preview workspace" hidden>
+        <aside id="file-rail" class="workspace-rail file-rail" aria-label="Project files">
+          <div class="rail-heading file-rail-heading">
+            <div class="file-rail-title">
+              <p class="eyebrow">Workspace</p>
+              <h2>Files</h2>
+            </div>
+            <button id="file-rail-toggle" class="file-rail-toggle" type="button" data-action="file-rail" aria-controls="file-tree" aria-expanded="true" aria-label="Collapse files panel" title="Collapse files panel"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg></button>
+          </div>
+          <nav id="file-tree" class="file-tree" aria-label="Project files">
+            <button class="file-item is-active" type="button" data-file="index.html" aria-label="Open index.html" title="Open index.html"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg> index.html</button>
+            <button class="file-item" type="button" data-file="styles.css" aria-label="Open styles.css" title="Open styles.css"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg> styles.css</button>
+            <button class="file-item" type="button" data-file="script.js" aria-label="Open script.js" title="Open script.js"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg> script.js</button>
+          </nav>
+        </aside>
+
+        <section class="preview-panel" aria-label="Website preview">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Canvas</p>
+              <h1>Live preview</h1>
+            </div>
+            <span class="preview-indicator"><span aria-hidden="true"></span> Live</span>
+          </div>
+          <div class="preview-stage">
+            <iframe id="preview-frame" title="Live website preview" sandbox="allow-scripts"></iframe>
+          </div>
+        </section>
+
+        <aside id="asset-rail" class="workspace-rail asset-rail" aria-label="Asset library">
+          <div class="rail-heading">
+            <p class="eyebrow">Design tools</p>
+            <h2>Asset library</h2>
+          </div>
+          <section class="asset-group" aria-labelledby="transitions-title">
+            <h3 id="transitions-title">Transitions <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 10-12h-7l1-8Z"/></svg></h3>
+            <button type="button" class="asset-item" data-asset="fade-in">Fade in <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button type="button" class="asset-item" data-asset="slide-up">Slide up <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button type="button" class="asset-item" data-asset="scale-hover">Scale hover <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button type="button" class="asset-item" data-asset="smooth-blur">Smooth blur <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+          </section>
+          <section class="asset-group token-group" aria-labelledby="tokens-title">
+            <h3 id="tokens-title">Theme tokens</h3>
+            <label class="token-control" for="accent-token">
+              <span>Accent glow</span>
+              <input id="accent-token" type="color" data-token="--accent-glow" value="#ee9b00">
+            </label>
+            <label class="token-control" for="card-token">
+              <span>Card surface</span>
+              <input id="card-token" type="color" data-token="--surface-card" value="#1e1e2d">
+            </label>
+            <label class="token-control" for="base-token">
+              <span>Base surface</span>
+              <input id="base-token" type="color" data-token="--surface-base" value="#001219">
+            </label>
+          </section>
+          <section class="asset-group" aria-labelledby="icons-title">
+            <h3 id="icons-title">System icons <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></h3>
+            <div id="icon-palette" class="icon-palette" aria-label="System icons"></div>
+          </section>
+          <section class="asset-group" aria-labelledby="custom-title">
+            <h3 id="custom-title">Simple customs <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3"/><path d="M2 14h4m4-6h4m4 6h4"/></svg></h3>
+            <p class="asset-description">Set the look of the entire page.</p>
+            <label class="token-control" for="page-background">
+              <span>Page background</span>
+              <input id="page-background" type="color" data-global-style="--page-background" value="#ffffff">
+            </label>
+            <div class="global-color-swatches" role="group" aria-label="Page background color presets">
+              <button type="button" class="global-color-swatch" data-global-color="#ffffff" aria-label="White background" title="White"></button>
+              <button type="button" class="global-color-swatch" data-global-color="#f3f4f6" aria-label="Soft gray background" title="Soft gray"></button>
+              <button type="button" class="global-color-swatch" data-global-color="#001219" aria-label="Deep teal background" title="Deep teal"></button>
+              <button type="button" class="global-color-swatch" data-global-color="#1e1e2d" aria-label="Midnight background" title="Midnight"></button>
+              <button type="button" class="global-color-swatch" data-global-color="#e9d8a6" aria-label="Warm sand background" title="Warm sand"></button>
+            </div>
+            <label class="token-control" for="global-text-color">
+              <span>Global text color</span>
+              <input id="global-text-color" type="color" data-global-style="--global-text-color" value="#1f2937">
+            </label>
+            <label class="global-style-control" for="page-font-family">
+              <span>Page font family</span>
+              <select id="page-font-family" data-global-style="--page-font-family">
+                <option value='"Plus Jakarta Sans", sans-serif'>Plus Jakarta Sans</option>
+                <option value="Inter, sans-serif">Inter</option>
+                <option value="Georgia, serif">Georgia</option>
+                <option value='"Fira Code", monospace'>Fira Code</option>
+                <option value="system-ui, sans-serif">System UI</option>
+              </select>
+            </label>
+            <label class="global-style-control" for="global-scale">
+              <span>Base size &amp; spacing <output id="global-scale-value">16px</output></span>
+              <input id="global-scale" type="range" min="14" max="22" step="1" value="16">
+            </label>
+          </section>
+        </aside>
+      </section>
+
+      <section class="code-workspace" data-screen="3" aria-label="Code editor workspace" hidden>
+        <div class="editor-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Source</p>
+              <h1>Code editor</h1>
+            </div>
+          </div>
+          <nav class="editor-tabs" aria-label="Code files">
+            <button type="button" class="editor-tab is-active" data-file="index.html" aria-selected="true">index.html</button>
+            <button type="button" class="editor-tab" data-file="styles.css" aria-selected="false">styles.css</button>
+            <button type="button" class="editor-tab" data-file="script.js" aria-selected="false">script.js</button>
+          </nav>
+          <div id="monaco-editor" class="monaco-editor" aria-label="Monaco code editor"></div>
+          <textarea id="code-fallback" class="code-fallback" spellcheck="false" aria-label="Code editor fallback" hidden></textarea>
+        </div>
+      </section>
+
+      <section class="split-workspace" data-screen="4" aria-label="Side-by-side editor and preview" hidden>
+        <section class="split-pane editor-panel" aria-label="Code editor">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Source</p>
+              <h1>Code editor</h1>
+            </div>
+          </div>
+          <nav class="editor-tabs" aria-label="Code files">
+            <button type="button" class="editor-tab is-active" data-file="index.html" aria-selected="true">index.html</button>
+            <button type="button" class="editor-tab" data-file="styles.css" aria-selected="false">styles.css</button>
+            <button type="button" class="editor-tab" data-file="script.js" aria-selected="false">script.js</button>
+          </nav>
+          <div id="split-monaco-editor" class="monaco-editor" aria-label="Monaco code editor"></div>
+          <textarea id="split-code-fallback" class="code-fallback" spellcheck="false" aria-label="Code editor fallback" hidden></textarea>
+        </section>
+        <section class="split-pane split-preview" aria-label="Website preview">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Canvas</p>
+              <h1>Live preview</h1>
+            </div>
+            <span class="preview-indicator"><span aria-hidden="true"></span> Live</span>
+          </div>
+          <div class="preview-stage">
+            <iframe id="split-preview-frame" title="Split view website preview" sandbox="allow-scripts"></iframe>
+          </div>
+        </section>
+      </section>
+    </div>
+  </body>
+</html>
